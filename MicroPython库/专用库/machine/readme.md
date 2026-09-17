@@ -215,7 +215,11 @@ machine.enable_irq(state)
 - machine.`wake_reason`()
 
   获取唤醒原因。可能的返回值见常量部分。
+  <br><br>
+  
+- machine.`wake_pins`()
 
+  返回以整数表示的从 deepsleep 唤醒的引脚元组。
 
 ## 其它函数
 

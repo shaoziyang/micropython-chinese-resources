@@ -86,3 +86,4 @@
 - [史莱克时钟](史莱克时钟/readme.md)
 - [MicroPython的纯Python ROS 2客户端 - Snakeros](snakeros/readme.md)
 - [磁带式 MP3 播放器](磁带式mp3播放器/readme.md)
+- [Picotrack](picotrack/readme.md)

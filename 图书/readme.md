@@ -63,6 +63,8 @@ Embedded Hardware Communication: A Practical Guide to Protocols, Interfaces, IoT
 Introduction To Micropython: Discover The Esp32 Dev Module](introduction-to-micropython/readme.md)
 - [射频传感器系统的 MicroPython 编程：实用指南  
 MicroPython Programming For Radio Frequency Sensor Systems: A Practical Guide](micropython-programming-for-radio-frequency-sensor-systems/readme.md)
+- [用MicroPython编写基于ESP8266的无线系统  
+Programming ESP8266-based Wireless Systems in MicroPython](programming-esp8266-based-wireless-systems-in-micropython/readme.md)
 
 - 其它
   - [Bridging the TinyML Language Gap with MicroPython and Emlearn  

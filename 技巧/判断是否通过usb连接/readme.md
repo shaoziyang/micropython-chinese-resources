@@ -18,7 +18,7 @@ def stm32_usb_isconnect():
 
 对于 esp32 系列芯片，不是全部都带有 usb 接口的，而且不同型号差异很大。
 
-对于 esp32s2 和 esp32s3，可以用如下方法进行识别：
+对于 esp32s2 和 esp32s3（非 RISC-V 内核），可以用如下方法进行识别（可以检测USB插入和取下）：
 ```python
 from machine import Pin
 
@@ -34,9 +34,7 @@ def esp32sx_usb_isconnect():
     return dp1 and dp2 and not dn1 and not dn2 
 ```
 
-改进后的另一种方法：
-
-esp32sx：包括 esp32s2、esp32s3
+另一种方法（只能检测插入，不能识别取下）：
 ```python
 from machine import mem32
 
@@ -44,18 +42,25 @@ def esp32Sx_usb_isconnect():
     return mem32[0x6008002c] == 0x40010
 ```
 
-esp32cx：包括 esp32c3、esp32c6
+其它型号 ESP32：
+
 ```python
 from machine import mem32
 
-def esp32Cx_usb_isconnect():
-    return mem32[0x6004302c] == 1
+def esp32_usb_isconnect(mcu, cnt=200):
+    if mcu == 'esp32c3':
+        regaddr = 0x60043024
+    elif mcu == 'esp32c6' or mcu == 'esp32h2':
+        regaddr = 0x6000f024
+    elif mcu == 'esp32p4':
+        regaddr = 0x500D2024
+    else:
+        raise ValueError('unknow mcu!')
+
+    d = mem32[regaddr]
+    for _ in range(cnt):
+        if mem32[regaddr] != d:
+            return True
+    return False
 ```
 
-esp32h2
-```python
-from machine import mem32
-
-def esp32Hx_usb_isconnect():
-    return mem32[0x6000f02c] == 1
-```

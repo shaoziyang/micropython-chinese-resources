@@ -65,6 +65,8 @@ Introduction To Micropython: Discover The Esp32 Dev Module](introduction-to-micr
 MicroPython Programming For Radio Frequency Sensor Systems: A Practical Guide](micropython-programming-for-radio-frequency-sensor-systems/readme.md)
 - [用MicroPython编写基于ESP8266的无线系统  
 Programming ESP8266-based Wireless Systems in MicroPython](programming-esp8266-based-wireless-systems-in-micropython/readme.md)
+- [MicroPython在模拟和混合信号电子学中的应用实例  
+MicroPython in Analog And Mixed-Signal Electronics By Example](micropython-in-analog-and-mixed-signal-electronics-by-example/readme.md)
 
 - 其它
   - [Bridging the TinyML Language Gap with MicroPython and Emlearn  

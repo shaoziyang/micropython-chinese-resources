@@ -58,6 +58,7 @@
   - `_machine`：描述设备的字符串。
   - `_mpy`：mpy 文件格式版本。
   - `_build`：有助于识别 MicroPython 构建配置的字符串。
+  - `_thread`：可选字符串属性，如果目标具有线程并且是“GIL”或“不安全”，则存在。
 
   这个方法推荐用来区分 MicroPython 和其它的版本的 Python (注意极少数 micropython 移植版不支持这个函数)。
   
@@ -67,6 +68,8 @@
 
   - 在unix、webassembly 和 windows 移植版上，第一个元素是变量名，例如 "standard"。
   - 在微控制器版本，第一个元素是板名，第二个元素（如果存在）是板变体，例如 "RPI_PICO2-RISCV"。
+
+  `_thread` 是在 1.26.0 版本中添加的，如果它存在，则目标具有 `_thread` 模块。如果目标启用 GIL（全局解释器锁），则此属性为“GIL”。否则该属性是“unsafe”，目标有线程但不启用GIL，线程之间共享的可变Python对象（如`bytearray`、`list`和`dict`）必须由`_thread.allocate_lock`等锁显式保护。
 <br><br>
 
   **和 CPython 的差异**

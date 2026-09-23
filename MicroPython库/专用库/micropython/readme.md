@@ -12,9 +12,53 @@
   CONST_Y = const(2 * CONST_X + 1)
   ```
 
-  通过这种方式声明的常量，仍可作为全局变量，在声明它们的模块外部被访问。如果常量名称以下划线开头，那它就是隐藏的，无法作为全局变量使用，而且在执行期间也不会占用任何内存。
-
-  MicroPython 解析器能够直接识别这个 `const` 函数，它被作为 `micropython` 模块的一部分提供，主要目的是让脚本可以按照上述模式编写，从而在 CPython 和 MicroPython 环境下都能运行。
+  当解析器遇到 `NAME = const(expr)`时，它会在编译时计算表达式，并在每次使用`NAME`时将结果值直接替换到字节码中，从而避免每次进行全局字典查找。
+  
+  `const`名称由解析器直接识别，因此在MicroPython中实际上不需要导入。但是，建议使用 `from micropython import const`，这样脚本也可以在CPython上运行，其中`const`作为标识函数提供。请注意，解析器只识别裸名`const`——使用`micropython.const()`（带模块前缀）或别名不会触发优化。
+  
+  以这种方式声明的常量仍然作为全局变量存储在模块的字典中，因此其他模块可以访问它们（例如`import mymodule`；`print(mymodule.X)`）。从另一个模块重新分配全局值不会影响定义模块中的内联值。这个全局入口至少需要两个机器字的RAM。
+  
+  **模块私有常量**：为了避免这种RAM消耗，请在名称前加下划线（例如 `_X=const(1)`）。这可以防止变量被添加到模块字典中，并对其他模块隐藏它。
+  
+  传递给`const()`的表达式在编译时必须是可求值的。支持的类型有：
+  - int （包括带有算术和位运算符的表达式）
+  - float
+  - str
+  - bytes
+  - bool (True, False), None, ... (Ellipsis)
+  - tuple
+  
+  表达式可以引用以前定义的常量。使用运行时值或函数调用会引发`SyntaxError: not a constant`。
+  
+  例如：
+  ```python
+  BUFFER_SIZE = const(1024)
+  BUFFER_MASK = const(BUFFER_SIZE - 1)
+  FLAGS = const(0x01 | 0x02)
+  _SCALE = const(0.001)
+  _PREFIX = const("data_")
+  _HEADER = const(b"\x00\xff")
+  _MODES = const(("read", "write"))
+  ```
+  
+  因为编译器在编译时计算布尔常量，所以`const()`可用于条件编译。由错误常数保护的代码完全从字节码中完全消除，当通过`mpy-cross`冻结时，无法访问的代码将从输出中剥离：
+  ```python
+  FEATURE_X = const(True)
+  
+  if FEATURE_X:
+      def feature_x_handler():
+        ...
+  ```
+  
+  为了与CPython跨平台兼容，典型的模式是：
+  ```python
+  try:
+      from micropython import const
+  except ImportError:
+      const = lambda x: x
+  ```
+  
+  另请参阅微控制器上的MicroPython和最大化MicroPython速度，了解使用常量减少内存使用和提高性能的实用指南。
 <br><br>
 
 - micropython.`opt_level`( [ level ] )

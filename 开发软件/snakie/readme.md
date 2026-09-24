@@ -42,4 +42,8 @@ Snakie 是一款简洁的 IDE，用于编写 MicroPython 代码并配合连接�
 - **electron-builder**：Windows/macOS/Linux 的封装
 
 
-[https://github.com/kevinmcaleer/Snakie](https://github.com/kevinmcaleer/Snakie) 
+## 相关链接
+- [网站](https://www.snakie.org/)
+- [github](https://github.com/kevinmcaleer/Snakie)
+- [软件下载](https://github.com/kevinmcaleer/Snakie/releases/latest)
+- [在线版本](https://app.snakie.org/)

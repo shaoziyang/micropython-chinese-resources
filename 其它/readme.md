@@ -24,7 +24,7 @@
 - [比特币钱包 COLDCARD 漏洞事件](比特币钱包coldcard漏洞事件/readme.md)
 - [通过 pip 安装 micropython](通过pip安装micropython/readme.md)
 - [pymcu-micropython](pymcu-micropython/readme.md)
-
+- [ESP32 从 github 进行 MicroPython OTA 更新](micropython-ota-updates-github-esp32/readme.md)
 
 ---
 

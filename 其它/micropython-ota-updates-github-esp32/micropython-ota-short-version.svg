@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-labelledby="title description">
+  <title id="title">The MicroPython OTA updater's safe application handoff</title>
+  <desc id="description">The ESP32 selects a GitHub branch or release commit, compares it with the installed version, stages and verifies a new source tree, then either confirms the new application or restores the previous one after a failed startup or reset.</desc>
+  <defs>
+    <linearGradient id="canvas" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f3f7fb"/>
+    </linearGradient>
+    <linearGradient id="source" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ddf4ff"/>
+      <stop offset="1" stop-color="#f0f8ff"/>
+    </linearGradient>
+    <linearGradient id="stage" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff8c5"/>
+      <stop offset="1" stop-color="#fffdf0"/>
+    </linearGradient>
+    <linearGradient id="trial" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#dafbe1"/>
+      <stop offset="1" stop-color="#f1fcf4"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#1f2328" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#57606a"/>
+    </marker>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .card-title { fill: #0969da; font-size: 44.5px; font-weight: 760; letter-spacing: -1.1px; }
+      .step { fill: #ffffff; font-size: 15px; font-weight: 800; }
+      .step-label { fill: #172b3a; font-size: 18px; font-weight: 780; letter-spacing: 0.5px; }
+      .body { fill: #3d444d; font-size: 16px; }
+      .small { fill: #57606a; font-size: 14px; }
+      .code { fill: #172b3a; font-size: 16px; font-weight: 700; }
+      .rollback-code { font-size: 13px; letter-spacing: -0.35px; }
+      .rail-label { font-size: 14px; font-weight: 800; letter-spacing: 1.4px; }
+      .rail-title { fill: #172b3a; font-size: 18px; font-weight: 760; }
+      .rail-copy { fill: #57606a; font-size: 14px; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="900" rx="42" fill="url(#canvas)"/>
+
+  <text class="sans card-title" x="45" y="89">The short version</text>
+
+  <g transform="translate(-60 -33) scale(1.1)">
+  <g filter="url(#shadow)">
+    <rect x="70" y="190" width="300" height="282" rx="24" fill="url(#source)" stroke="#54aeff" stroke-width="2"/>
+    <rect x="450" y="190" width="300" height="282" rx="24" fill="url(#stage)" stroke="#d4a72c" stroke-width="2"/>
+    <rect x="830" y="190" width="300" height="282" rx="24" fill="url(#trial)" stroke="#4ac26b" stroke-width="2"/>
+  </g>
+
+  <g class="sans">
+    <circle cx="105" cy="228" r="19" fill="#0969da"/>
+    <text class="step" x="105" y="234" text-anchor="middle">1</text>
+    <text class="step-label" x="137" y="234">SELECT A TARGET</text>
+
+    <path d="M103 312h65c14 0 25-10 25-23 0-12-9-22-21-24-4-15-17-25-33-25-18 0-32 13-35 29-12 2-21 12-21 23 0 12 9 20 20 20z" fill="#ffffff" stroke="#0969da" stroke-width="2"/>
+    <path d="M126 286v-17m0 0-7 7m7-7 7 7m20 10v17m0 0-7-7m7 7 7-7" fill="none" stroke="#0969da" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="body" x="216" y="269">GitHub chooses</text>
+    <text class="body" x="216" y="292">a branch or release</text>
+    <text class="body" x="216" y="315">deployment state</text>
+
+    <rect x="92" y="332" width="117" height="39" rx="19.5" fill="#ffffff" stroke="#54aeff"/>
+    <text class="small" x="151" y="357" text-anchor="middle">Branch HEAD</text>
+    <rect x="219" y="332" width="128" height="39" rx="19.5" fill="#ffffff" stroke="#54aeff"/>
+    <text class="small" x="283" y="357" text-anchor="middle">Latest release</text>
+    <rect x="92" y="393" width="255" height="49" rx="13" fill="#0969da"/>
+    <text class="mono" x="219" y="424" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="750">immutable commit SHA</text>
+
+    <circle cx="485" cy="228" r="19" fill="#bf8700"/>
+    <text class="step" x="485" y="234" text-anchor="middle">2</text>
+    <text class="step-label" x="517" y="234">STAGE BESIDE CURRENT</text>
+
+    <rect x="477" y="273" width="246" height="150" rx="18" fill="#ffffff" stroke="#d4a72c" stroke-width="1.5"/>
+    <rect x="499" y="294" width="202" height="48" rx="12" fill="#ddf4ff" stroke="#54aeff"/>
+    <circle cx="522" cy="318" r="7" fill="#0969da"/>
+    <text class="mono code" x="541" y="324">/src</text>
+    <text class="small" x="684" y="323" text-anchor="end">running</text>
+    <rect x="499" y="353" width="202" height="48" rx="12" fill="#fff8c5" stroke="#d4a72c" stroke-dasharray="6 4"/>
+    <circle cx="522" cy="377" r="7" fill="#bf8700"/>
+    <text class="mono code" x="541" y="383">/src.next</text>
+    <text class="small" x="684" y="382" text-anchor="end">staging</text>
+    <rect x="500" y="432" width="200" height="23" rx="11.5" fill="#fff1a8"/>
+    <text class="small" x="600" y="448" text-anchor="middle">download · record · verify SHA</text>
+
+    <circle cx="865" cy="228" r="19" fill="#1a7f37"/>
+    <text class="step" x="865" y="234" text-anchor="middle">3</text>
+    <text class="step-label" x="897" y="234">TRY, WITH A WAY BACK</text>
+
+    <rect x="852" y="278" width="116" height="108" rx="16" fill="#ddf4ff" stroke="#54aeff" stroke-width="1.5"/>
+    <text class="small" x="910" y="304" text-anchor="middle">rollback copy</text>
+    <text class="mono code rollback-code" x="910" y="334" text-anchor="middle">/src.previous</text>
+    <circle cx="910" cy="358" r="9" fill="#0969da"/>
+    <path d="M906 358h8" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+
+    <path d="M974 332h10" fill="none" stroke="#57606a" stroke-width="2" stroke-linecap="round" marker-end="url(#arrow)"/>
+
+    <rect x="992" y="278" width="116" height="108" rx="16" fill="#dafbe1" stroke="#4ac26b" stroke-width="2"/>
+    <text class="small" x="1050" y="304" text-anchor="middle">trial app</text>
+    <text class="mono code" x="1050" y="334" text-anchor="middle">/src</text>
+    <circle cx="1050" cy="358" r="9" fill="#1a7f37"/>
+    <path d="m1045 358 3 3 7-8" fill="none" stroke="#ffffff" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <text class="body" x="980" y="425" text-anchor="middle">The old app stays available</text>
+    <text class="body" x="980" y="448" text-anchor="middle">until startup is proven.</text>
+  </g>
+
+  <path d="M378 331h54" fill="none" stroke="#57606a" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+  <path d="M758 331h54" fill="none" stroke="#57606a" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+  </g>
+
+  <g transform="translate(-30 90) scale(1.05)">
+  <g class="sans">
+    <rect x="70" y="516" width="1060" height="166" rx="24" fill="#ffffff" stroke="#d0d7de" stroke-width="2"/>
+    <text class="rail-label" x="96" y="550" fill="#656d76">THE SAFETY RAIL</text>
+
+    <rect x="94" y="570" width="298" height="88" rx="16" fill="#f6f8fa" stroke="#afb8c1"/>
+    <circle cx="124" cy="598" r="9" fill="#656d76"/>
+    <text class="rail-title" x="145" y="604">Before the swap</text>
+    <text class="rail-copy" x="124" y="631">Any download or validation error leaves</text>
+    <text class="rail-copy" x="124" y="650">the current <tspan class="mono">/src</tspan> untouched.</text>
+
+    <rect x="451" y="570" width="298" height="88" rx="16" fill="#dafbe1" stroke="#4ac26b" stroke-width="1.5"/>
+    <circle cx="481" cy="598" r="9" fill="#1a7f37"/>
+    <text class="rail-title" x="502" y="604">Confirmed startup</text>
+    <text class="rail-copy" x="481" y="631"><tspan class="mono">updater.confirm()</tspan> keeps the new app</text>
+    <text class="rail-copy" x="481" y="650">and removes <tspan class="mono">/src.previous</tspan>.</text>
+
+    <rect x="808" y="570" width="298" height="88" rx="16" fill="#ffebe9" stroke="#ff8182" stroke-width="1.5"/>
+    <circle cx="838" cy="598" r="9" fill="#cf222e"/>
+    <text class="rail-title" x="859" y="604">Reset before confirm</text>
+    <text class="rail-copy" x="838" y="631">The next boot automatically restores</text>
+    <text class="rail-copy" x="838" y="650"><tspan class="mono">/src.previous</tspan>.</text>
+  </g>
+  </g>
+
+  <path d="M1018 490v64H600v114" fill="none" stroke="#57606a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+</svg>

@@ -18,3 +18,4 @@ ESP32-C5-DevKitC-1 是一款入门级开发板，使用通用型模组 ESP32-C5-
   - [ESP32-C5-DevKitC-1 尺寸图 v1.2](https://dl.espressif.com/dl/schematics/Dimension_esp32-c5-devkitc-1_v1.2_20250509.pdf) (PDF)
 - [micropython 固件](https://micropython.org/download/ESP32_GENERIC_C5/)
 - circuitpython 固件
+  - [ESP32-C5-DevKitC-1-N8R8](https://circuitpython.org/board/espressif_esp32c5_devkitc_1_n8r8/)

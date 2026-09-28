@@ -14,6 +14,7 @@
 - [upy-esp32-lib](upy-esp32-lib/readme.md)
 - [LED 动画框架 trickLED](动画框架trickled/readme.md)
 - [LGL 10位串口 VFD 模块驱动](lgl-10位串口vfd/readme.md)
+- [Futaba VFD Micropython 驱动](micropython-futaba-vfd-driver/readme.md)
 - [W5500 (Wiznet) 以太网模块驱动](w5500以太网模块驱动/readme.md)
 - [Matter Crypto](mattercrypto/readme.md)
 - [ESP32 Micropython W5500 MQTT](esp32-micropython-w5500-mqtt/readme.md)

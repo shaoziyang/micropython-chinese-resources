@@ -16,4 +16,5 @@ MicroPython 旨在实现 Python 3.4 标准（包含后续版本的部分精选�
 - [文件系统操作](文件系统操作/readme.md)
 - [使用 ROMFS](使用romfs/readme.md)
 - [ROMFS 文件格式](romfs文件格式/readme.md)
+- [Unicode 支持](unicode支持/readme.md)
 - [pyboard.py 工具](pyboard.py工具/readme.md)

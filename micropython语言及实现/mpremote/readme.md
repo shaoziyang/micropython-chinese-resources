@@ -290,12 +290,7 @@ $ pipx run mpremote ...args
   $ mpremote romfs <sub-command>
   ```
 
-  子命令：
-  - `romfs query`：列出所有可用ROMFS分区及大小
-  - `romfs [-o <output>] build <source>`：从源目录创建ROMFS镜像（默认输出为`source.romfs`）
-  - `romfs [-p <partition>] deploy <source>`：将ROMFS镜像部署到设备（源为目录时自动创建临时镜像）
-
-  `build`（构建）和 `deploy`（部署）子命令均支持`-m/--mpy`选项，在创建 ROMFS 镜像时会自动将 `.py` 文件编译为 `.mpy` 文件。此选项默认启用，但仅在已安装 `mpy_cross` Python包（例如通过 `pip install mpy_cross` 安装）的情况下生效。如果未安装该包，会打印警告信息，且 `.py` 文件将保持原样。使用 `--no-mpy` 选项可禁用`.py`文件的编译功能。
+  完整用法请参阅下面的 mpremote ROMFS 命令。
 <br><br>
 
 - `rtc`
@@ -339,6 +334,85 @@ $ pipx run mpremote ...args
   ```
 
   引导加载程序因硬件和开发板而异（如 stm32 的 DFU、rp2040/Pico 的 UF2）。
+
+
+## ROMFS 命令
+
+romfs命令提供了三个子命令，用于管理连接设备上的romfs映像。
+
+### mpremote romfs 查询
+
+```
+$ mpremote romfs query
+```
+
+列出设备上所有可用的ROMFS分区及其大小。以十六进制显示每个分区的前12个字节，并报告是否存在有效的ROMFS映像。
+
+输出示例：
+
+```
+ROMFS0 partition has size 131072 bytes (32 blocks of 4096 bytes each)
+  Raw contents: d2:cd:31:XX:XX:XX:XX:XX:XX:XX:XX:XX ...
+  ROMFS image size: 1234
+```
+
+### mpremote romfs 构建
+
+```
+$ mpremote romfs [-o <output>] build <source>
+```
+
+从主机PC上的目录源构建 ROMFS 映像。该映像将写入输出（默认值：<source>.ROMFS）。
+
+选项：
+- `-o <output>`, `--output <output>`：指定输出文件路径。
+- `-m`, `--mpy`（默认）：在将 `.py` 文件添加到映像之前，使用 `mpy_cross` 自动将其编译为 `.mpy`。这需要使用 `mpy_cross` Python包（pip install mpy_cross）；没有它，mpremote 会打印一条警告，并保持 `.py` 文件不变。
+- `--no mpy`：禁用 `.py` 文件的自动编译。
+
+示例：
+```
+$ mpremote romfs build myapp/
+Building romfs filesystem, source directory: myapp/
+/
+|-- main.py -> .mpy
+\-- lib/
+    \-- helper.py -> .mpy
+Writing 2048 bytes to output file myapp.romfs
+```
+
+### mpremote romfs部署
+
+```
+$ mpremote romfs [-p <partition>] deploy <source>
+```
+
+将ROMFS映像部署到设备。来源可以是：
+- 主机上的目录：ROMFS映像内置在内存中并直接部署。
+- `.romfs` 或 `.img` 文件：从磁盘读取映像并部署。
+
+选项：
+- `-p <partition>`, `--partition <partition>`：指定目标分区索引（默认值：0）。
+- `-m`, `--mpy`（默认）：当源代码是目录时，将 `.py` 编译为 `.mpy`。如果未安装 `mpy_cross`，mpremote会打印一条警告，并保持 `.py` 文件不变。
+- `--no mpy`：禁用 `.py` 文件的自动编译。
+
+部署后，必须对设备进行软重置，以便在`/rom`上安装新的ROMFS。
+
+示例：
+```
+$ mpremote romfs deploy myapp/
+Building romfs filesystem, source directory: myapp/
+/
+|-- main.py -> .mpy
+\-- lib/
+    \-- helper.py -> .mpy
+Image size is 2048 bytes
+ROMFS0 partition has size 131072 bytes (32 blocks of 4096 bytes each)
+Preparing ROMFS0 partition for writing
+Deploying ROMFS to ROMFS0 partition
+ROMFS image deployed
+
+$ mpremote soft-reset
+```
 
 
 ## 自动连接和软复位

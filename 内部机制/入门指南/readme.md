@@ -66,7 +66,7 @@ $ sudo apt-get install gcc-arm-none-eabi libnewlib-arm-none-eabi
 
 有关最新详情，请参阅 [ARM GCC 工具链](https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads)。
 
-此外还需要安装 Python。虽然目前仍支持 Python 2，但建议使用 Python 3。检查是否已安装 Python：
+此外还需要安装 Python3，检查是否已安装 Python：
 ```bash
 $ python3
 Python 3.5.0 (default, Jul 17 2020, 14:04:10)
@@ -204,6 +204,66 @@ $ ./run-tests.py -t /dev/ttyACM0  # 通过 USB （/dev/ttyACM0）在目标设备
 ```
 
 另可参考“编写测试”（Writing tests）相关内容。
+
+
+### 为开发人员提供额外的目标
+
+在所有基于 make 的移植中，都有一个目标来打印特定对象文件的大小。当更改仅限于单个文件时，这在测试变体以找到较小的替代方案时非常有用。
+
+例如，在进行unix标准构建时，要打印 py/ 目录中 `objstr.o` 的大小：
+```bash
+$ make build-standard/py/objstr.sz
+```
+
+同样，有一个目标是保存文件的预处理版本：
+```bash
+$ make build-standard/py/objstr.pp
+```
+
+在 `ports/unix` 中，还有与运行测试相关的其他目标：
+```bash
+$ make test//int       # 运行与模式“int”匹配的所有测试
+$ make test/ports/unix # 在ports/unix中运行所有测试
+$ make test-failures   # 仅重新运行失败的测试
+$ make print-failures  # 打印失败测试的差异
+$ make clean-failures  # 从失败的测试中删除 .exp 和 .out 文件
+```
+
+### 在本地使用 ci.sh
+
+MicroPython 使用 GitHub Actions 进行持续集成。为了减少对任何特定 CI 系统的依赖，基于 Unix 的构建的实际构建步骤在 tools/CI.sh 文件中。这也可以用作开发人员桌面上的脚本，但需要注意：
+- 大多数步骤假设为与 CI 期间使用的类似 Ubuntu/Debian 系统。
+- 某些特定步骤假定特定的 Ubuntu 版本。
+- 设置步骤可能会调用系统包管理器来安装包、从互联网下载和安装软件等。
+
+要获取包含命令列表的用法消息，请运行：
+```bash
+$ tools/ci.sh --help
+```
+
+例如，您可以使用以下命令构建和测试 unix 最小版本：
+```bash
+$tools/ci.sh unix_minimal_build unix_minimal_run_tests
+```
+
+如果你使用 bash shell，可以添加一个带有标签完成的 ci 命令：
+```bash
+$ eval $(tools/ci.sh --bash-completion)
+```
+
+对于 zsh shell，将 `--bash-completion` 替换为 `--zsh-completion`。对于 fish shell，将 `--bash-completion` 替换为 `--fish-completion`。
+
+然后输入：
+```bash
+$ ci unix_cov<tab>
+```
+
+这将完成 unix_coverage_的 ci 步骤名称。再次按下选项卡将显示匹配步骤的列表：
+```bash
+$ ci unix_coverage_<tab>
+unix_coverage_32bit_build
+unix_coverage_32bit_run_native_mpy_tests…
+```
 
 
 ### 目录结构

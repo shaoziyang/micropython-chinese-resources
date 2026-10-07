@@ -55,3 +55,58 @@ $ ./run-tests.py -t /dev/ttyACM0
 $ ./run-tests.py -d basics         # 仅运行 basics 目录下的所有测试
 $ ./run-tests.py float/builtin*.py # 仅运行 float 目录下以“builtin”开头的 .py 测试文件
 ```
+
+## 使用 run-tests.py
+
+`run-tests.py` 脚本支持几个参数来自定义测试执行：
+
+**目标和设备选择：**
+- `-t`，`--test-instance`
+  `-t` 选项接受以下测试实例：
+  - **unix** - 使用 MicroPython 的 unix 版本，由 MICROPY_MICROPYTHON 环境变量指定（默认为 unix 或 windows 的标准变体，具体取决于主机平台）
+  - **webassembly** - 使用 MicroPython 的 webassembly 版本，由 MICROPY_MICROPYTHON_MJS 环境变量指定（默认为 webassembly 的标准变体）
+  - **port:<device>** - 连接并使用给定的串口设备
+  - **a<n>** - 连接并使用 /dev/ttyACM<n>
+  - **u<n>** - 连接并使用 /dev/ttyUSB<n>
+  - **c<n>** - 连接并使用 COM<n>
+  - **exec:<command>** - 执行命令并附加到它的 stdin/stdout
+  - **execpty:<command>** - 执行命令并附加到打印的 /dev/pts/<n> 设备
+  - **<a>.<b>.<c>.<d>** - 连接到给定的IPv4地址
+  - 其他任何指定串口的内容
+
+**测试选择：**
+- `-d`，`--test-dirs` - 指定一个或多个要运行的测试目录
+- `-i`，`--include REGEX` - 包括与正则表达式模式匹配的测试
+- `-e`，`--exclude REGEX` - 排除与正则表达式模式匹配的测试
+- `files` - 指定特定的测试文件
+
+**执行选项：**
+- `--emit <EMITTER>` - MicroPython 发射器，EMITTER可以是字节码或本机代码。默认值：字节码(bytecode)
+- `--via-mpy` - 首先将 .py 文件编译为 .mpy
+- `--heapsize` - 设置测试的堆大小
+- `-j`，`--jobs N` - 要同时运行的测试数
+
+设置 MICROPY_MPYCROSS 环境变量，以便在使用 `--via-mpy` 时使用特定版本的 `mpy-cross`。
+
+**结果管理：**
+- `-r`，`--result-dir` - 测试结果目录。默认值：results/
+- `--print-failures` - 显示失败测试的差异并退出
+- `--clean-failures` - 从之前失败的测试中删除 .exp 和 .out 文件
+- `--run-failures` - 仅重新运行以前失败的测试
+
+```bash
+# Run only basic tests with native emitter
+$ ./run-tests.py --emit native -d basics extmod
+# Run tests excluding async functionality
+$ ./run-tests.py -e async
+# Run tests matching *_pep_*
+$ ./run-tests.py -i *_pep_*
+# Run specific test files in parallel
+$ ./run-tests.py -j 4 basics/list*.py
+# Test on connected ESP32 board
+$ ./run-tests.py -t /dev/ttyUSB0
+# or
+$ ./run-tests.py -t u0
+# Re-run only failed tests from previous run
+$ ./run-tests.py --run-failures
+```

@@ -17,11 +17,6 @@
 # 实现核心模块
 
 与 CPython 类似，MicroPython 也包含核心内置模块，可通过 `import` 语句导入使用。例如在“内存管理”章节中讨论过的 `gc` 模块（垃圾回收模块）：
-```python
->>> import gc
->>> gc.enable()
->>>
-```
 
 MicroPython 还拥有其他多个内置标准/核心模块，如 `io`（输入输出模块）、`array`（数组模块）等。新增一个核心模块需进行多项修改，具体步骤如下：
 
@@ -59,13 +54,10 @@ MP_REGISTER_MODULE(MP_QSTR_subsystem, mp_module_subsystem);
 #endif
 ```
 
-上述实现包含以下关键部分：
-1. 定义模块相关的所有函数（如示例中的 `py_subsystem_info`）；
-2. 将函数添加到模块全局变量表 `mp_module_subsystem_globals_table` 中，建立“函数名-函数对象”的映射；
-3. 通过 `mp_obj_module_t` 结构体创建模块对象 `mp_module_subsystem`；
-4. 调用 `MP_REGISTER_MODULE` 宏将模块注册到整个系统中，使其成为 MicroPython 可识别的内置模块。
+该实现包括与模块相关的所有函数的定义，并将这些函数添加到 `mp_module_subsystem_globals_table` 中的模块全局表中。它还使用 `mp_module_subsystem` 创建模块对象。然后，该模块通过 `MP_REGISTER_MODULE` 宏在更广泛的系统注册该模块。
 
-对修改后的 MicroPython 进行编译并运行后，新模块即可通过 `import` 导入使用：
+构建并运行修改后的 MicroPython 后，该模块现在可以被导入：
+
 ```python
 >>> import subsystem  # 导入新增的 subsystem 模块
 >>> subsystem.info()  # 调用模块的 info() 函数

@@ -27,9 +27,17 @@ Badgeware 预装了很多有趣的应用，可以通过 micropython 编程，提
 
 ## 相关链接
 
-- [网站](https://badgewa.re/)
-- [文档](https://badgewa.re/docs)
+- [Badgeware 网站](https://badgewa.re/)
+- [Badgeware 文档](https://badgewa.re/docs)
+  - [github 源码](https://github.com/pimoroni/badgeware-docs)
 - 固件和例程
-	- [Tufty 2350](https://github.com/pimoroni/tufty2350)
-	- [Blinky 2350](https://github.com/pimoroni/blinky2350)
-	- [Badger 2350](https://github.com/pimoroni/badger2350)
+  - [Tufty 2350](https://github.com/pimoroni/tufty2350)
+  - [Blinky 2350](https://github.com/pimoroni/blinky2350)
+  - [Badger 2350](https://github.com/pimoroni/badger2350)
+- Badgeware IDE
+  - [在线版](https://try.badgewa.re/)
+  - [github（离线版）](https://github.com/pimoroni/badgeware-ide)
+- 其它
+  - [nes 模拟器](https://github.com/lalomorales22/tufty-nes)
+  - [statsbadge](https://github.com/pimoroni/statsbadge)：在badger上显示PC状态
+  - [社区贡献程序](https://github.com/pimoroni/badgeware-contrib/tree/main)

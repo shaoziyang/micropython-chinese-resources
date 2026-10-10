@@ -7,6 +7,7 @@
 **IDE**
 - [Thonny](thonny/readme.md)
 - [Snakie](snakie/readme.md)
+- [Micro REPL](micro-repl/readme.md)
 - [RV Circuit Studio](rvcircuit-studio/readme.md)
 - [Mu Editor](mu/readme.md)
 - [Visual Studio Code](vscode/readme.md)

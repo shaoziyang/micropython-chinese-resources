@@ -7,8 +7,8 @@
 
 在 MicroPython 中，模块可在以下位置之一实现：
 - `py/`：对应 CPython 核心功能的核心库。
-- `extmod/`：适用于跨多个端口共用的 CPython 兼容模块或 MicroPython 专属模块。
-- `ports/<port>/`：针对特定端口（如 stm32、unix 等）的专属模块。
+- `extmod/`：适用于跨多个硬件共用的 CPython 兼容模块或 MicroPython 专属模块。
+- `ports/<port>/`：针对特定硬件（如 stm32、unix 等）的专属模块。
 
 **注意**  
 - 本章介绍的是在 py/ 目录下实现的模块或核心模块。有关外部模块的实现细节，请参考“使用 C 语言扩展 MicroPython”（Extending MicroPython in C）；有关特定硬件模块的实现细节，请参考“移植 MicroPython（Porting MicroPython）”。

@@ -22,3 +22,4 @@
 - [Custom-Macropad-KB2040-3x3](custom-macropad-kb2040-3x3/readme.md)
 - [Keybow Stereo](keybow-stereo/readme.md)
 - [Mighty 迷你媒体控制器](mighty迷你媒体控制器/readme.md)
+- [Macro Pad](macro-pad/readme.md)

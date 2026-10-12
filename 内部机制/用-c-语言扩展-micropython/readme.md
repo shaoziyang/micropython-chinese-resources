@@ -170,6 +170,21 @@ MP_REGISTER_MODULE(MP_QSTR_cexample, example_user_cmodule);
 
 **注意**：具体启用方法因硬件而异（不同硬件的目录结构不同）。若配置不当，模块虽能正常编译，但在MicroPython中导入时会提示“找不到模块”。
 
+### 通过清单指定C模块
+
+作为在命令行上传递 `USER_C_MODULES` 的替代方法，可以使用 `c_module()` 在冻结的清单中列出C模块。当一个开发板或项目总是引入同一组C模块时，这很方便：清单成为声明冻结的Python代码和支持它所需的C模块的唯一位置。
+
+```
+# In ports/myboard/boards/MYBOARD/manifest.py
+include("$(PORT_DIR)/boards/manifest.py")
+c_module("$(MPY_DIR)/examples/usercmodule/cexample")
+c_module("$(BOARD_DIR)/../../drivers/sensor")
+```
+
+清单需要通过 `FROZEN_MANIFEST` 加载（在 `mpconfigboard.{mk，cmake}` 中设置或在make命令行上传递），用 `c_module()` 列出的模块与通过命令行上的 `USER_C_MODULES` 提供的任何路径相加组合。重复的路径会被消除重复，因此混合使用这两种路径是安全的。
+
+有关完整的 `c_module()` API和支持的 $(VAR) 路径替换，请参阅 《MicroPython清单文件》。
+
 ### 在MicroPython中使用模块
 
 一旦模块被编译到 MicroPython 副本中，就可以在 Python 代码里像使用其他任何内置模块一样调用它，例如：
@@ -189,6 +204,43 @@ sleep_ms(1000)
 print(watch.time())        # 调用watch实例的time方法，获取从实例创建到现在的时间
 # 输出结果约为1000
 ```
+
+### C 动态内存分配
+
+MicroPython使用自己的“Python堆”进行内存管理，这与C库函数 `malloc()`、`free()` 等使用的“C堆”不同。并非每个MicroPython版本都带有“C堆”。
+
+第1层和第2层硬件通过“C堆”对C动态内存分配有不同的支持：
+- unix、windows、esp32 和 webassembly 支持C动态内存分配。
+- rp2 在运行时将无法分配任何内存，除非固件使用 `MICROPY_C_HEAP_SIZE=n` 构建，为C堆保留n字节的内存。此内存将不可供 Python 代码使用。
+- 构建包含动态C分配的 alif、mimxrt、nrf、renesas ra、samd 和 stm32 将在链接时失败，并出现 `undefined reference to 'malloc'` 错误。MicroPython 在这些硬件上没有对动态C分配的内置支持。任何解决方案都需要手动将C堆实现添加到自定义构建中。
+- zephyr 目前不支持使用用户模块进行构建。
+
+#### Python 堆作为 C 堆
+
+C代码可以调用“Python堆”动态分配函数，如 `m_malloc()`、`m_malloc0()` 和 `m_free()`。
+
+有关此方法的更多信息，请参阅C代码中的MicroPython内存。
+
+### C++模块
+
+大多数第1层和第2层 MicroPython 版本（以及一些第3层）支持使用上述特定于 C++ 的环境变量构建 C++用户模块。
+
+成功集成 C++ 和 MicroPython 需要一些额外的考虑：
+
+#### C++动态内存分配
+
+C++程序（以及C++标准库功能）通常使用动态内存分配。C++默认内存分配器（即运算符 `new` 和 `delete`）通常实现为C动态内存分配之上的一层。
+
+对于不包括C动态内存分配支持的 MicroPython 硬件，可以通过以下两种方式之一支持C++动态内存分配：
+- 在自定义构建中实现C动态内存分配。
+- 在自定义构建中实现自定义C++分配器。
+
+#### 链接注意事项
+
+由于 MicroPython 是一个基于C的项目，因此任何链接到 MicroPython 或从 MicroPython 链接的符号都需要在C++代码中用 `extern`"C" 限定。
+
+强烈建议遵循 [examples/usercmodule/cpexample](https://github.com/micropython/micropython/blob/master/examples/usercmodule/cppexample) 中演示的模式，其中 Python 模块在 C++代码周围的最小C文件包装器中实现。
+
 
 ## 包含原生机器码的 .mpy 文件
 
@@ -212,6 +264,9 @@ print(watch.time())        # 调用watch实例的time方法，获取从实例创
 - xtensa（非窗口模式，如 ESP8266 芯片）
 - xtensawin（窗口模式，窗口大小为 8，如 ESP32、ESP32S3 芯片）
 - rv32imc（RISC-V 32位，含压缩指令，如 ESP32C3、ESP32C6 芯片）
+- rv64imc (RISC-V 64位，含压缩指令)
+
+如果所选平台支持显式架构标志，并且您想让输出.mpy文件携带这些标志的值，则在构建.mpy文件时必须将它们传递给 `ARCH_flags` 标志变量。
 
 在编译和链接原生 .mpy 文件时，必须选择对应的架构，且生成的文件仅能在该架构上导入使用。关于 .mpy 文件的更多细节，可参考《MicroPython .mpy 文件》文档。
 
@@ -340,6 +395,10 @@ $ make
 $ make ARCH=armv7m
 ```
 
+通过以下方式对可选架构标志也适用：
+```bash
+$ make ARCH=rv32imc ARCH_FLAGS=zba
+```
 
 ### 在 MicroPython 中使用该模块
 

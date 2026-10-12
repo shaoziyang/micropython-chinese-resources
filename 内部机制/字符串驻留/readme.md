@@ -1,6 +1,6 @@
 # MicroPython 字符串驻留
 
-MicroPython 采用字符串驻留（string interning）技术来节省 RAM（随机存取存储器）和 ROM（只读存储器）空间，避免存储相同字符串的重复副本。该技术主要适用于代码中的标识符（identifiers），因为像函数名或变量名这类标识符，极有可能在代码的多个位置出现。在 MicroPython 中，经过驻留处理的字符串被称为 QSTR（即“唯一字符串”，uniQue STRing）。
+MicroPython 采用[字符串驻留（string interning）](https://en.wikipedia.org/wiki/String_interning)技术来节省 RAM（随机存取存储器）和 ROM（只读存储器）空间，避免存储相同字符串的重复副本。该技术主要适用于代码中的标识符（identifiers），因为像函数名或变量名这类标识符，极有可能在代码的多个位置出现。在 MicroPython 中，经过驻留处理的字符串被称为 QSTR（即“唯一字符串”，uniQue STRing）。
 
 QSTR 值（类型为 qstr）是 QSTR 池（QSTR pools）链表中的一个索引。QSTR 会存储自身的长度以及内容的哈希值，以便在去重（de-duplication）过程中实现快速比较。所有用于处理字符串的字节码操作，均使用 QSTR 作为参数。
 

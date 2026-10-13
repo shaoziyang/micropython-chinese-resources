@@ -3,7 +3,7 @@ MicroPython 项目包含多个针对不同微控制器系列及架构的移植�
 
 一个移植版本通常包含对多个`开发板`的定义，每个`开发板`都是该移植版本可运行的特定硬件设备，例如开发套件或专用设备。
 
-最小化移植版本（minimal port）是一个简化的 MicroPython 移植参考实现，可在主机系统和 STM32F4xx 系列微控制器（MCU）上运行。
+[最小化移植版本（minimal port）](https://github.com/micropython/micropython/tree/master/ports/minimal)是一个简化的 MicroPython 移植参考实现，可在主机系统和 STM32F4xx 系列微控制器（MCU）上运行。
 
 通常而言，开始进行移植工作需要完成以下步骤：
 - 搭建工具链（配置Makefile等文件）。

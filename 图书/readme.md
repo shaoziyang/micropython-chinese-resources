@@ -69,6 +69,8 @@ Programming ESP8266-based Wireless Systems in MicroPython](programming-esp8266-b
 MicroPython in Analog And Mixed-Signal Electronics By Example](micropython-in-analog-and-mixed-signal-electronics-by-example/readme.md)
 - [使用MicroPython和隧道软件从任何地方控制Raspberry Pi PicoW Web服务器  
 Raspberry Pi PicoW Web Server Relay Control from Anywhere Using MicroPython and Tunnelling Software](raspberry-pi-picow-web-server-relay-control-from-anywhere/readme.md)
+- [Raspberry Pi Pico 2物联网项目：构建互联设备、智能传感器、边缘系统和智能物联网应用  
+Raspberry Pi Pico 2 IoT Projects: Build Connected Devices, Smart Sensors, Edge Systems, and Intelligent IoT Applications](raspberry-pi-pico-2-iot-projects/readme.md)
 
 - 其它
   - [Bridging the TinyML Language Gap with MicroPython and Emlearn  

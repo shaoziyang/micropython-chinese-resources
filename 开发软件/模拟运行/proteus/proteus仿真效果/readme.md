@@ -211,3 +211,10 @@ AT24 系列 eeprom。
 极简 GPS/GNSS NMEA-0183 协议解析
 
 ![](gnss.gif)
+
+
+### SingleLineDataTrans
+
+使用一个 GPIO 在多个mcu之间传输数据。
+
+![](singlelinedatatrans.gif)    

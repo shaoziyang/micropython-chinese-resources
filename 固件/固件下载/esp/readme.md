@@ -93,6 +93,20 @@ https://adafruit.github.io/Adafruit_WebSerial_ESPTool/
 
 使用时，先连接开发板到计算机，并进入升级模式，再点击右上角的 "Connect"（连接）按钮，就会弹出一个提示框，里面显示已连接到计算机的设备列表，从中选择开发板对应的设备后，再选择固件文件和设置参数，然后进行擦除（Erase）或者下载（Program），用法和前面 esptool 是一样的，非常方便。下载时会自动识别芯片型号，但需要根据芯片类型注意设置合适偏移量（请参考上个小节说明）。
 
+
+### micropython-esp-flasher
+
+micropython-esp-flasher 是一个用 rust 开发的 esp32 固件下载程序，可以自动从网络下载最新固件，并写入 esp32 芯片。
+
+先让esp32进入bootloader模式，然后运行micropython-esp-flasher。软件将自动搜索串口、查询芯片型号、从网络查找最新固件版本，并自动下载，在写入芯片。
+
+![](micropython-esp-flasher-01.webp)
+
+![](micropython-esp-flasher-02.webp)
+
+https://github.com/rrokot/micropython-esp-flasher
+
+
 ### 用 Thonny 下载固件   
 
 一些软件中内置了 esptool 功能，如新版本的 thonny 就内置了 esptool，可以直接下载固件到芯片（甚至可以自动从网上下载合适的固件文件），并且还能自动识别芯片型号，不用手工输入参数。

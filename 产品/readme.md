@@ -11,3 +11,4 @@
 - [ColdCard](coldcard/readme.md)
 - [CircuitPython中的Synthiota合成器套件 – SmallRun](synthiota合成器套件/readme.md)
 - [智能步态仿生机器狗 Petoi](petoi/readme.md)
+- [开放式架构 MicroPython 可编程模块化仪器 Picotronix](picotronix/readme.md)

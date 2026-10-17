@@ -41,3 +41,6 @@ Badgeware 预装了很多有趣的应用，可以通过 micropython 编程，提
   - [nes 模拟器](https://github.com/lalomorales22/tufty-nes)
   - [statsbadge](https://github.com/pimoroni/statsbadge)：在badger上显示PC状态
   - [社区贡献程序](https://github.com/pimoroni/badgeware-contrib/tree/main)
+  - [GitHub Universe Badge](https://github.com/badger/home)
+    - [原理图](https://github.com/badger/home/blob/main/hardware/github_badge_2026_schematic.pdf)
+  - [Universe 2025 (Tufty) Badge](https://github.com/ekozlowski/universe_badge)

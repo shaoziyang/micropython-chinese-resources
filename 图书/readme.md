@@ -71,9 +71,12 @@ MicroPython in Analog And Mixed-Signal Electronics By Example](micropython-in-an
 Raspberry Pi PicoW Web Server Relay Control from Anywhere Using MicroPython and Tunnelling Software](raspberry-pi-picow-web-server-relay-control-from-anywhere/readme.md)
 - [Raspberry Pi Pico 2物联网项目：构建互联设备、智能传感器、边缘系统和智能物联网应用  
 Raspberry Pi Pico 2 IoT Projects: Build Connected Devices, Smart Sensors, Edge Systems, and Intelligent IoT Applications](raspberry-pi-pico-2-iot-projects/readme.md)
+- [面向初学者的Raspberry Pi Pico W物联网项目：使用MicroPython构建智能传感器、自动化系统和连接设备的实用指南  
+Raspberry Pi Pico W IoT Projects for Beginners: A Practical Guide to Building Smart Sensors, Automation Systems, and Connected Devices with MicroPython](raspberry-pi-pico-w-iot-projects-for-beginners/readme.md)
 
 - 其它
   - [Bridging the TinyML Language Gap with MicroPython and Emlearn  
   用MicroPython和Emlearn弥合TinyML语言鸿沟](其它/bridging-the-tinyml-language-gap-with-micropython-and-emlearn/readme.md)
   - [Sensor data processing on microcontrollers with MicroPython  
   基于MicroPython的微控制器传感器数据处理](其它/sensor-data-processing-on-microcontrollers-with-micropython/readme.md)
+  

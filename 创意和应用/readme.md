@@ -88,3 +88,4 @@
 - [磁带式 MP3 播放器](磁带式mp3播放器/readme.md)
 - [Picotrack](picotrack/readme.md)
 - [micrOS](micros/readme.md)
+- [发送 `Command+Shift+3` 的按钮](发送command-shift-3的按钮/readme.md)

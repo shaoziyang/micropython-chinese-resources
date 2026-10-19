@@ -89,3 +89,4 @@
 - [Picotrack](picotrack/readme.md)
 - [micrOS](micros/readme.md)
 - [发送 `Command+Shift+3` 的按钮](发送command-shift-3的按钮/readme.md)
+- [Chem Lab Auto – Pi Pico](chem-lab-auto-pi-pico/readme.md)

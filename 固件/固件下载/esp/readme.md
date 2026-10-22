@@ -98,7 +98,9 @@ https://adafruit.github.io/Adafruit_WebSerial_ESPTool/
 
 micropython-esp-flasher 是一个用 rust 开发的 esp32 固件下载程序，可以自动从网络下载最新固件，并写入 esp32 芯片。
 
-先让esp32进入bootloader模式，然后运行micropython-esp-flasher。软件将自动搜索串口、查询芯片型号、从网络查找最新固件版本，并自动下载，在写入芯片。
+这可能是目前最简单易用的 esp32 固件下载软件。先运行micropython-esp-flasher，然后插入开发板，软件将自动搜索串口、查询芯片型号、从网络查找最新固件版本，并自动下载，在写入芯片。不用记命令行参数，不用担心选择错写入偏移量，不用手动按 BOOT 键，不用到处找固件文件。
+
+软件用 rust 开发，只有一个可执行文件，大小只有不到10M，支持 windows/Linux/macOS。
 
 ![](micropython-esp-flasher-01.webp)
 

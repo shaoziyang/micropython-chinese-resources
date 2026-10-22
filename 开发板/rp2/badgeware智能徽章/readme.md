@@ -40,6 +40,7 @@ Badgeware 预装了很多有趣的应用，可以通过 micropython 编程，提
 - 其它
   - [nes 模拟器](https://github.com/lalomorales22/tufty-nes)
   - [statsbadge](https://github.com/pimoroni/statsbadge)：在badger上显示PC状态
+  - [burn-helper](https://github.com/pureyang/burn-helper)：用像素游戏显示Claude的活动水平、等待你的会话、剩余会话/每周配额、重置前的时间
   - [社区贡献程序](https://github.com/pimoroni/badgeware-contrib/tree/main)
   - [GitHub Universe Badge](https://github.com/badger/home)
     - [原理图](https://github.com/badger/home/blob/main/hardware/github_badge_2026_schematic.pdf)

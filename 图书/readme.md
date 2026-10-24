@@ -73,6 +73,8 @@ Raspberry Pi PicoW Web Server Relay Control from Anywhere Using MicroPython and 
 Raspberry Pi Pico 2 IoT Projects: Build Connected Devices, Smart Sensors, Edge Systems, and Intelligent IoT Applications](raspberry-pi-pico-2-iot-projects/readme.md)
 - [面向初学者的Raspberry Pi Pico W物联网项目：使用MicroPython构建智能传感器、自动化系统和连接设备的实用指南  
 Raspberry Pi Pico W IoT Projects for Beginners: A Practical Guide to Building Smart Sensors, Automation Systems, and Connected Devices with MicroPython](raspberry-pi-pico-w-iot-projects-for-beginners/readme.md)
+- [使用 ESP32 / ESP8266 开启 MicroPython  
+Kick-Start to MicroPython using ESP32 / ESP8266](kick-start-to-micropython-using-esp32_esp8266/readme.md)
 
 - 其它
   - [Bridging the TinyML Language Gap with MicroPython and Emlearn  

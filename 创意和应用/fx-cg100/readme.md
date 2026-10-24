@@ -63,7 +63,9 @@
 - 数据通信：3针串口线、USB线   
 - 3针串行接口   
 - USB接口   
-   
-[https://www.casio.com/us/scientific-calculators/product.FX-CG100/](https://www.casio.com/us/scientific-calculators/product.FX-CG100/)   
+
+## 相关链接
+- [网站](https://www.casio.com/us/scientific-calculators/product.FX-CG100/)
+- [Casio-MicroPython: Casio fx-CG100 计算器的有趣脚本](https://github.com/Joe-Heffer/Casio-MicroPython)
 
 

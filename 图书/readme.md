@@ -75,6 +75,8 @@ Raspberry Pi Pico 2 IoT Projects: Build Connected Devices, Smart Sensors, Edge S
 Raspberry Pi Pico W IoT Projects for Beginners: A Practical Guide to Building Smart Sensors, Automation Systems, and Connected Devices with MicroPython](raspberry-pi-pico-w-iot-projects-for-beginners/readme.md)
 - [使用 ESP32 / ESP8266 开启 MicroPython  
 Kick-Start to MicroPython using ESP32 / ESP8266](kick-start-to-micropython-using-esp32_esp8266/readme.md)
+- [Raspberry Pi Pico与MicroPython：编程、传感器、GPIO和物联网项目入门指南  
+Raspberry Pi Pico with MicroPython: A Beginner’s Guide to Programming, Sensors, GPIO, and IoT Projects](raspberry-pi-pico-with-micropython/readme.md)
 
 - 其它
   - [Bridging the TinyML Language Gap with MicroPython and Emlearn  

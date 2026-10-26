@@ -26,6 +26,7 @@
 - [pymcu-micropython](pymcu-micropython/readme.md)
 - [ESP32 从 github 进行 MicroPython OTA 更新](micropython-ota-updates-github-esp32/readme.md)
 - [MicroPython 网络实验室](micropython-web-lab/readme.md)
+- [在 E906 上运行 micropyhton](在e906上运行micropyhton/readme.md)
 
 ---
 

@@ -6,6 +6,7 @@
 - [wokwi](wokwi/readme.md)
 - [vlexio](vlexio/readme.md)
 - [proteus](proteus/readme.md)
+- [iCircuit](icircuit/readme.md)
 
 
 ## 其它

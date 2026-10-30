@@ -30,6 +30,7 @@ Badgeware 预装了很多有趣的应用，可以通过 micropython 编程，提
 - [Badgeware 网站](https://badgewa.re/)
 - [Badgeware 文档](https://badgewa.re/docs)
   - [github 源码](https://github.com/pimoroni/badgeware-docs)
+  - [中文文档](https://gitee.com/shaoziyang/badgeware-chinese-docs)
 - 固件和例程
   - [Tufty 2350](https://github.com/pimoroni/tufty2350)
   - [Blinky 2350](https://github.com/pimoroni/blinky2350)

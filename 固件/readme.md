@@ -27,7 +27,7 @@ https://micropython.org/download
 - [LiteX (FPGA)](https://github.com/litex-hub/micropython/tree/litex-rebase/ports/litex)
 - [K210_LoBo](https://github.com/loboris/MicroPython_K210_LoBo)，早期的 k210 移植版
 - [RTL8722](https://www.amebaiot.com/en/amebad-micropython-getting-started/)，很久未更新
-  - [源码](https://github.com/ambiot/micropython)
+  - [源码](https://github.com/Ameba-AIoT/ameba-MicroPython/blob/main/README_CN.md)
 - [FRDM-K64F](https://github.com/teddokano/MicroPython_v1.19.1_zephyr-frdm_k64f)，无源码，无更新
 - 勘智
   - [K210](https://github.com/sipeed/MaixPy-v1)，矽速移植版

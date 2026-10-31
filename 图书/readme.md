@@ -77,6 +77,8 @@ Raspberry Pi Pico W IoT Projects for Beginners: A Practical Guide to Building Sm
 Kick-Start to MicroPython using ESP32 / ESP8266](kick-start-to-micropython-using-esp32_esp8266/readme.md)
 - [Raspberry Pi Pico与MicroPython：编程、传感器、GPIO和物联网项目入门指南  
 Raspberry Pi Pico with MicroPython: A Beginner’s Guide to Programming, Sensors, GPIO, and IoT Projects](raspberry-pi-pico-with-micropython/readme.md)
+- [使用Arduino IDE和MicroPython进行ESP32编程：构建ESP32-S3物联网项目、智能家居系统、Web服务器和连接设备（现代开发工具包第3册）  
+ESP32 Programming with Arduino IDE and MicroPython: Build ESP32-S3 IoT Projects, Smart Home Systems, Web Servers, and Connected Devices (Morden developer toolkit Book 3)](esp32-programming-with-arduino-ide-and-micropython/readme.md)
 
 - 其它
   - [Bridging the TinyML Language Gap with MicroPython and Emlearn  

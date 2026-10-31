@@ -33,6 +33,7 @@ Badgeware 预装了很多有趣的应用，可以通过 micropython 编程，提
   - [中文文档](https://gitee.com/shaoziyang/badgeware-chinese-docs)
 - 固件和例程
   - [Tufty 2350](https://github.com/pimoroni/tufty2350)
+    - [circuitpython 固件](https://circuitpython.org/board/pimoroni_badger2350/)
   - [Blinky 2350](https://github.com/pimoroni/blinky2350)
   - [Badger 2350](https://github.com/pimoroni/badger2350)
 - Badgeware IDE

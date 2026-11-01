@@ -79,6 +79,8 @@ Kick-Start to MicroPython using ESP32 / ESP8266](kick-start-to-micropython-using
 Raspberry Pi Pico with MicroPython: A Beginner’s Guide to Programming, Sensors, GPIO, and IoT Projects](raspberry-pi-pico-with-micropython/readme.md)
 - [使用Arduino IDE和MicroPython进行ESP32编程：构建ESP32-S3物联网项目、智能家居系统、Web服务器和连接设备（现代开发工具包第3册）  
 ESP32 Programming with Arduino IDE and MicroPython: Build ESP32-S3 IoT Projects, Smart Home Systems, Web Servers, and Connected Devices (Morden developer toolkit Book 3)](esp32-programming-with-arduino-ide-and-micropython/readme.md)
+- [《零基础实战MicroPython工程：利用边缘智能与硬件通信协议编程智能电子设备》（智能编程与系统架构系列丛书 第3卷）  
+Hands-On MicroPython Engineering for Beginners: Program Smart Electronic Devices Using Edge Intelligence and Hardware Communication Protocols (Intelligent Programming and Systems Architecture Book 3)](handson-micropython-engineering-for-beginners/readme.md)
 
 - 其它
   - [Bridging the TinyML Language Gap with MicroPython and Emlearn  

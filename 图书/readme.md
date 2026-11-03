@@ -82,6 +82,8 @@ ESP32 Programming with Arduino IDE and MicroPython: Build ESP32-S3 IoT Projects,
 - [《零基础实战MicroPython工程：利用边缘智能与硬件通信协议编程智能电子设备》（智能编程与系统架构系列丛书 第3卷）  
 Hands-On MicroPython Engineering for Beginners: Program Smart Electronic Devices Using Edge Intelligence and Hardware Communication Protocols (Intelligent Programming and Systems Architecture Book 3)](handson-micropython-engineering-for-beginners/readme.md)
 - [Pico 广场: Raspberry Pi PICO (Discover! How? Book 39)](pico-square/readme.md)
+- [掌握Raspberry Pi Pico W用于物联网项目：使用MicroPython进行无线嵌入式系统和智能应用的实用指南  
+(Mastering Raspberry Pi Pico W for IoT Projects: Practical Guide to Wireless Embedded Systems and Smart Applications with MicroPython)](mastering-raspberry-pi-pico-w-for-iot-projects/readme.md)
 
 - 其它
   - [Bridging the TinyML Language Gap with MicroPython and Emlearn  

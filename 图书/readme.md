@@ -84,6 +84,8 @@ Hands-On MicroPython Engineering for Beginners: Program Smart Electronic Devices
 - [Pico 广场: Raspberry Pi PICO (Discover! How? Book 39)](pico-square/readme.md)
 - [掌握Raspberry Pi Pico W用于物联网项目：使用MicroPython进行无线嵌入式系统和智能应用的实用指南  
 (Mastering Raspberry Pi Pico W for IoT Projects: Practical Guide to Wireless Embedded Systems and Smart Applications with MicroPython)](mastering-raspberry-pi-pico-w-for-iot-projects/readme.md)
+- [Raspberry Pi Pico 2和Pico 2 W项目手册：使用构建30多个智能物联网项目、无线自动化系统和现实世界的嵌入式设备。.. ...（嵌入式智能系列第四册）  
+Raspberry Pi Pico 2 & Pico 2 W Projects Handbook: Build 30+ Smart IoT Projects, Wireless Automation Systems, and Real-World Embedded Devices Using ... ... (The Embedded Intelligence Series Book 4)](raspberry-pi-pico-2-and-pico-2-w-projects-handbook/readme.md)
 
 - 其它
   - [Bridging the TinyML Language Gap with MicroPython and Emlearn  

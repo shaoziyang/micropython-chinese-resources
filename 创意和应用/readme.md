@@ -91,3 +91,4 @@
 - [发送 `Command+Shift+3` 的按钮](发送command-shift-3的按钮/readme.md)
 - [Chem Lab Auto – Pi Pico](chem-lab-auto-pi-pico/readme.md)
 - [网红留言板](网红留言板/readme.md)
+- [PICO EEPROM 编程器](eeprom编程器/readme.md)

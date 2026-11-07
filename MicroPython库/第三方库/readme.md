@@ -29,3 +29,4 @@
 - [NeoPixel Matrix for MicroPython](micropython_neopixel_matrix/readme.md)
 - [VL53L4CD TOF 驱动和示例](vl53l4cd_tof/readme.md)
 - [ES8311 音频解码器驱动程序](es8311/readme.md)
+- [omnipython-lvgl](omnipython-lvgl/readme.md)

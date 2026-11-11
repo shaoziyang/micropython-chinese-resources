@@ -92,3 +92,4 @@
 - [Chem Lab Auto – Pi Pico](chem-lab-auto-pi-pico/readme.md)
 - [网红留言板](网红留言板/readme.md)
 - [PICO EEPROM 编程器](eeprom编程器/readme.md)
+- [ESP32 气象站](esp32气象站/content.md)

@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 1240" width="100%" height="100%">
+  <style>
+    .title { font-family: sans-serif; font-weight: bold; font-size: 48px; fill: #1a1a1a; }
+    .subtitle { font-family: sans-serif; font-size: 28px; fill: #555; }
+    .box-title { font-family: sans-serif; font-weight: bold; font-size: 32px; fill: #1a1a1a; }
+    .box-text { font-family: sans-serif; font-size: 26px; fill: #444; }
+    .arrow-text { font-family: sans-serif; font-size: 24px; fill: #333; }
+    .footer { font-family: sans-serif; font-size: 28px; fill: #555; }
+
+    .box { fill: #f9f9f9; stroke-width: 4; rx: 16; ry: 16; }
+    .box-red { stroke: #e63946; }
+    .box-blue { stroke: #457b9d; }
+    .box-green { stroke: #2a9d8f; }
+    .box-orange { stroke: #f4a261; }
+    .box-purple { stroke: #8338ec; }
+    .box-grey { stroke: #6c757d; }
+
+    .line { stroke: #333; stroke-width: 4; fill: none; }
+    .line-dashed { stroke: #f4a261; stroke-width: 4; stroke-dasharray: 10,10; fill: none; }
+
+    .marker { fill: #333; }
+    .marker-orange { fill: #f4a261; }
+  </style>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" class="marker" />
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" class="marker-orange" />
+    </marker>
+  </defs>
+
+  <!-- 标题 -->
+  <text x="40" y="70" class="title">书桌 — 架构</text>
+  <text x="40" y="120" class="subtitle">浅灰色箭头：通话、调用和任务。橙色虚线箭头：返回给拨打者的回答。</text>
+
+  <!-- 顶部行 -->
+  <!-- 电话 -->
+  <rect x="60" y="180" width="360" height="160" class="box box-grey" />
+  <text x="240" y="240" class="box-title" text-anchor="middle">电话</text>
+  <text x="240" y="280" class="box-text" text-anchor="middle">拨打者，</text>
+  <text x="240" y="310" class="box-text" text-anchor="middle">瑞典号码</text>
+
+  <!-- 46elks 号码 -->
+  <rect x="560" y="180" width="360" height="160" class="box box-red" />
+  <text x="740" y="230" class="box-title" text-anchor="middle">46elks 号码</text>
+  <text x="740" y="270" class="box-text" text-anchor="middle">voice_start:</text>
+  <text x="740" y="300" class="box-text" text-anchor="middle">connect → ws 号码</text>
+
+  <!-- 46elks ws 号码 -->
+  <rect x="1060" y="180" width="360" height="160" class="box box-red" />
+  <text x="1240" y="230" class="box-title" text-anchor="middle">46elks ws 号码</text>
+  <text x="1240" y="270" class="box-text" text-anchor="middle">websocket_url:</text>
+  <text x="1240" y="300" class="box-text" text-anchor="middle">wss://你的域名/elks</text>
+
+  <!-- 桥接 -->
+  <rect x="1560" y="180" width="360" height="160" class="box box-blue" />
+  <text x="1740" y="230" class="box-title" text-anchor="middle">桥接/</text>
+  <text x="1740" y="270" class="box-text" text-anchor="middle">Python websockets</text>
+  <text x="1740" y="300" class="box-text" text-anchor="middle">pcm 24 kHz ↔ 16 kHz</text>
+
+  <!-- 顶部行箭头 -->
+  <line x1="420" y1="260" x2="550" y2="260" class="line" marker-end="url(#arrow)" marker-start="url(#arrow)" />
+  <text x="484" y="240" class="arrow-text" text-anchor="middle">通话</text>
+
+  <line x1="920" y1="260" x2="1050" y2="260" class="line" marker-end="url(#arrow)" marker-start="url(#arrow)" />
+  <text x="984" y="240" class="arrow-text" text-anchor="middle">连接</text>
+
+  <line x1="1420" y1="260" x2="1550" y2="260" class="line" marker-end="url(#arrow)" marker-start="url(#arrow)" />
+  <text x="1484" y="240" class="arrow-text" text-anchor="middle">音频</text>
+
+  <!-- 中间行 -->
+  <!-- 管理页面 -->
+  <rect x="60" y="520" width="360" height="160" class="box box-grey" />
+  <text x="240" y="580" class="box-title" text-anchor="middle">管理页面</text>
+  <text x="240" y="620" class="box-text" text-anchor="middle">校准、配置文件、</text>
+  <text x="240" y="650" class="box-text" text-anchor="middle">手动按钮</text>
+
+  <!-- 服务器 -->
+  <rect x="560" y="520" width="360" height="160" class="box box-green" />
+  <text x="740" y="570" class="box-title" text-anchor="middle">服务器/（队列）</text>
+  <text x="740" y="610" class="box-text" text-anchor="middle">Flask + SQLite</text>
+  <text x="740" y="640" class="box-text" text-anchor="middle">一次一个任务</text>
+
+  <!-- 服务器工具 -->
+  <rect x="1060" y="520" width="360" height="160" class="box box-purple" />
+  <text x="1240" y="580" class="box-title" text-anchor="middle">服务器工具</text>
+  <text x="1240" y="620" class="box-text" text-anchor="middle">POST /api/agent/*</text>
+  <text x="1240" y="650" class="box-text" text-anchor="middle">X-Agent-Hemlighet</text>
+
+  <!-- ElevenLabs 代理 -->
+  <rect x="1560" y="520" width="360" height="160" class="box box-purple" />
+  <text x="1740" y="570" class="box-title" text-anchor="middle">ElevenLabs 代理</text>
+  <text x="1740" y="610" class="box-text" text-anchor="middle">语音 → 工具调用，</text>
+  <text x="1740" y="640" class="box-text" text-anchor="middle">朗读回答</text>
+
+  <!-- 中间行箭头 -->
+  <line x1="420" y1="600" x2="550" y2="600" class="line" marker-end="url(#arrow)" />
+  <text x="484" y="580" class="arrow-text" text-anchor="middle">管理</text>
+
+  <line x1="920" y1="600" x2="1050" y2="600" class="line" marker-end="url(#arrow)" marker-start="url(#arrow)" />
+  <text x="984" y="580" class="arrow-text" text-anchor="middle">webhook</text>
+
+  <line x1="1420" y1="600" x2="1550" y2="600" class="line" marker-end="url(#arrow)" marker-start="url(#arrow)" />
+  <text x="1484" y="580" class="arrow-text" text-anchor="middle">调用</text>
+
+  <!-- 桥接到代理 -->
+  <line x1="1740" y1="340" x2="1740" y2="510" class="line" marker-end="url(#arrow)" />
+  <text x="1760" y="430" class="arrow-text" text-anchor="start">音频 + 工具调用</text>
+
+  <!-- 服务器响应 -->
+  <line x1="1050" y1="640" x2="920" y2="640" class="line-dashed" marker-end="url(#arrow-orange)" />
+  <text x="984" y="670" class="arrow-text" text-anchor="middle" fill="#f4a261">回答</text>
+
+  <!-- 代理回答 -->
+  <line x1="1550" y1="640" x2="1420" y2="640" class="line-dashed" marker-end="url(#arrow-orange)" />
+  <text x="1484" y="670" class="arrow-text" text-anchor="middle" fill="#f4a261">朗读</text>
+
+  <line x1="1830" y1="510" x2="1830" y2="340" class="line-dashed" marker-end="url(#arrow-orange)" />
+  <text x="1850" y="430" class="arrow-text" text-anchor="start" fill="#f4a261">语音</text>
+
+  <!-- 底部行 -->
+  <!-- ESP32 -->
+  <rect x="560" y="880" width="360" height="160" class="box box-blue" />
+  <text x="740" y="940" class="box-title" text-anchor="middle">ESP32-C3</text>
+  <text x="740" y="980" class="box-text" text-anchor="middle">MicroPython,</text>
+  <text x="740" y="1010" class="box-text" text-anchor="middle">长轮询 25 秒</text>
+
+  <!-- 继电器 -->
+  <rect x="1060" y="880" width="360" height="160" class="box box-green" />
+  <text x="1240" y="940" class="box-title" text-anchor="middle">继电器</text>
+  <text x="1240" y="980" class="box-text" text-anchor="middle">精确吸合 N 毫秒，</text>
+  <text x="1240" y="1010" class="box-text" text-anchor="middle">上限 MAX_MS</text>
+
+  <!-- 书桌 -->
+  <rect x="1560" y="880" width="360" height="160" class="box box-orange" />
+  <text x="1740" y="940" class="box-title" text-anchor="middle">书桌</text>
+  <text x="1740" y="980" class="box-text" text-anchor="middle">继电器并联在</text>
+  <text x="1740" y="1010" class="box-text" text-anchor="middle">上升/下降按钮上</text>
+
+  <!-- 底部行箭头 -->
+  <!-- 服务器到 ESP32 -->
+  <line x1="740" y1="680" x2="740" y2="870" class="line" marker-end="url(#arrow)" marker-start="url(#arrow)" />
+  <text x="760" y="780" class="arrow-text" text-anchor="start">长轮询</text>
+  <text x="760" y="810" class="arrow-text" text-anchor="start">与完成</text>
+
+  <!-- 服务器到 ESP32 任务 -->
+  <line x1="820" y1="680" x2="820" y2="870" class="line" marker-end="url(#arrow)" />
+  <text x="840" y="750" class="arrow-text" text-anchor="start">任务 {继电器, 毫秒}</text>
+
+  <line x1="920" y1="960" x2="1050" y2="960" class="line" marker-end="url(#arrow)" />
+  <text x="984" y="940" class="arrow-text" text-anchor="middle">GPIO5/6</text>
+
+  <line x1="1420" y1="960" x2="1550" y2="960" class="line" marker-end="url(#arrow)" />
+  <text x="1484" y="940" class="arrow-text" text-anchor="middle">闭合</text>
+
+  <!-- 页脚 -->
+  <text x="40" y="1140" class="footer">通话保持打开，直到 ESP32 报告完成。然后服务器用一句话回答，</text>
+  <text x="40" y="1180" class="footer">例如“完成。82 厘米。”，代理在同一次通话中朗读出来。服务器从不主动拨出。</text>
+</svg>

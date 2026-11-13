@@ -94,3 +94,4 @@
 - [PICO EEPROM 编程器](eeprom编程器/readme.md)
 - [ESP32 气象站](esp32气象站/content.md)
 - [用语音控制升降的书桌](用语音控制升降的书桌/readme.md)
+- [可穿戴电子手套 MITTEN V2](可穿戴电子手套/readme.md)

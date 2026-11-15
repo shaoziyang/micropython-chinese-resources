@@ -33,3 +33,4 @@
 - [HUB75 MicroPython LED 矩阵驱动](hub75-24bit/readme.md)
 - [ESP32 Hub75micropython](hub75micropython/readme.md)
 - [微雪电子纸显示屏 MicroPython 驱动](micropython-waveshare-epaper/readme.md)
+- [适用于 reTerminal Sticky 的 MicroPython](micropython-reterminal-sticky/readme.md)

@@ -28,6 +28,7 @@
 - [MicroPython 网络实验室](micropython-web-lab/readme.md)
 - [在 E906 上运行 micropyhton](在e906上运行micropyhton/readme.md)
 - [光线追踪计算集群](光线追踪计算集群/readme.md)
+- [Micropython 和 Arduino 开发简单对比](micropython和arduino开发简单对比/readme.md)
 
 ---
 

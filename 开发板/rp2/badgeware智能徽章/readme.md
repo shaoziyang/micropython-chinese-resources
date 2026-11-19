@@ -38,7 +38,8 @@ Badgeware 预装了很多有趣的应用，可以通过 micropython 编程，提
   - [Badger 2350](https://github.com/pimoroni/badger2350)
 - Badgeware IDE
   - [在线版](https://try.badgewa.re/)
-  - [github（离线版）](https://github.com/pimoroni/badgeware-ide)
+  - [github（源码）](https://github.com/pimoroni/badgeware-ide)
+  - [Badgeware IDE 完全离线版](https://gitee.com/shaoziyang/badgeware-ide-offline)，无需访问CDN。
 - 其它
   - [nes 模拟器](https://github.com/lalomorales22/tufty-nes)
   - [statsbadge](https://github.com/pimoroni/statsbadge)：在badger上显示PC状态
@@ -47,3 +48,5 @@ Badgeware 预装了很多有趣的应用，可以通过 micropython 编程，提
   - [GitHub Universe Badge](https://github.com/badger/home)
     - [原理图](https://github.com/badger/home/blob/main/hardware/github_badge_2026_schematic.pdf)
   - [Universe 2025 (Tufty) Badge](https://github.com/ekozlowski/universe_badge)
+  - [supabase-micro](https://github.com/supabase/supabase-micro)
+  - [supabase-py](https://github.com/supabase/supabase-py)

@@ -96,6 +96,8 @@ MicroPython Programming For Radio Frequency Sensor Systems: A Practical Guide](o
 MicroPython in Analog And Mixed-Signal Electronics By Example](other/micropython-in-analog-and-mixed-signal-electronics-by-example/readme.md)
 - [《零基础实战MicroPython工程：利用边缘智能与硬件通信协议编程智能电子设备》（智能编程与系统架构系列丛书 第3卷）  
 Hands-On MicroPython Engineering for Beginners: Program Smart Electronic Devices Using Edge Intelligence and Hardware Communication Protocols (Intelligent Programming and Systems Architecture Book 3)](other/handson-micropython-engineering-for-beginners/readme.md)
+- [MicroPython嵌入式系统实践：微控制器、自动化和连接设备：使用GPIO、传感器、I2C、SPI、UART、物联网、网络、真实硬件构建实际应用程序  
+（MicroPython Embedded Systems in Practice: Microcontrollers, Automation, and Connected Devices: Build Practical Applications with GPIO, Sensors, I2C, SPI, UART, IoT, Networking, Real-World Hardware）](other/micropython-embedded-systems-in-practice/readme.md)
 
 ---
 

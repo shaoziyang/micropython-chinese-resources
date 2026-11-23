@@ -47,6 +47,7 @@ Badgeware 预装了很多有趣的应用，可以通过 micropython 编程，提
   - [社区贡献程序](https://github.com/pimoroni/badgeware-contrib/tree/main)
   - [GitHub Universe Badge](https://github.com/badger/home)
     - [原理图](https://github.com/badger/home/blob/main/hardware/github_badge_2026_schematic.pdf)
+    - [universe-2026-badge-hacks](https://github.com/spf13/universe-2026-badge-hacks)：NES模拟器、IR成就解锁器、BLE雷达等
   - [Universe 2025 (Tufty) Badge](https://github.com/ekozlowski/universe_badge)
   - [supabase-micro](https://github.com/supabase/supabase-micro)
   - [supabase-py](https://github.com/supabase/supabase-py)

@@ -31,6 +31,7 @@
 - [Micropython 和 Arduino 开发简单对比](micropython和arduino开发简单对比/readme.md)
 - [将想法在 3D 面包板上构建成电路的 Breadpilot](breadpilot/readme.md)
 - [16×16像素动画](16×16像素动画/readme.md)
+- [在 PSOC™ 上使用 MicroPython 进行板对板 WiFi 通信](在psoc上使用micropython进行板对板wifi通信/readme.md)
 
 ---
 

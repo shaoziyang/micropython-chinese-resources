@@ -72,6 +72,7 @@ Raspberry Pi Pico with MicroPython: A Beginner’s Guide to Programming, Sensors
 Raspberry Pi Pico 2 & Pico 2 W Projects Handbook: Build 30+ Smart IoT Projects, Wireless Automation Systems, and Real-World Embedded Devices Using ... ... (The Embedded Intelligence Series Book 4)](rp2/raspberry-pi-pico-2-and-pico-2-w-projects-handbook/readme.md)
 
 ---
+
 - [MicroPython内联汇编程序示例  
 MicroPython Inline Assembler By Example](other/micropython_inline_assembler_by_example/readme.md)
 - [WEB应用程序中的MicroPython  
@@ -98,6 +99,8 @@ MicroPython in Analog And Mixed-Signal Electronics By Example](other/micropython
 Hands-On MicroPython Engineering for Beginners: Program Smart Electronic Devices Using Edge Intelligence and Hardware Communication Protocols (Intelligent Programming and Systems Architecture Book 3)](other/handson-micropython-engineering-for-beginners/readme.md)
 - [MicroPython嵌入式系统实践：微控制器、自动化和连接设备：使用GPIO、传感器、I2C、SPI、UART、物联网、网络、真实硬件构建实际应用程序  
 （MicroPython Embedded Systems in Practice: Microcontrollers, Automation, and Connected Devices: Build Practical Applications with GPIO, Sensors, I2C, SPI, UART, IoT, Networking, Real-World Hardware）](other/micropython-embedded-systems-in-practice/readme.md)
+- [MicroPython 入门：学习编程、硬件控制、传感器、Wi-Fi 与实用嵌入式项目  
+MicroPython for Beginners: Learn Programming, Hardware Control, Sensors, Wi-Fi, and Practical Embedded Projects](other/micropython-for-beginners/readme.md)
 
 ---
 

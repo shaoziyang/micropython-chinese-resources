@@ -33,6 +33,7 @@
 - [16×16像素动画](16×16像素动画/readme.md)
 - [在 PSOC™ 上使用 MicroPython 进行板对板 WiFi 通信](在psoc上使用micropython进行板对板wifi通信/readme.md)
 - [直接在 MicroPython WebAssembly 中运行的演示](直接在micropythonwebassembly中运行的演示/readme.md)
+- [基于 MicroPython 的操作系统 FaleraOS](faleraos/readme.md)
 
 ---
 

@@ -40,6 +40,8 @@ Kick-Start to MicroPython using ESP32 / ESP8266](esp32/kick-start-to-micropython
 ESP32 Programming with Arduino IDE and MicroPython: Build ESP32-S3 IoT Projects, Smart Home Systems, Web Servers, and Connected Devices (Morden developer toolkit Book 3)](esp32/esp32-programming-with-arduino-ide-and-micropython/readme.md)
 - [电子学与 MicroPython© 及 ESP32©：80 个完整项目  
 Electronics & MicroPython© with ESP32©: 80 complete projects](esp32/electronics-micropython-with-esp32/readme.md)
+- [基于 Claude Code 的 ESP32 与 Raspberry Pi Pico W MicroPython：AI 辅助嵌入式编程、电子学、传感器、执行器与物联网项目实战指南  
+MicroPython for ESP32 and Raspberry Pi Pico W with Claude Code: Hands-On Guide to AI-Assisted Embedded Programming, Electronics, Sensors, Actuators, and IoT Projects](esp32/micropython-for-esp32-and-raspberry-pi-pico-w-with-claude-code/readme.md)
 
 ---
 

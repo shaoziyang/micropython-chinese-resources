@@ -23,3 +23,4 @@
 - [Keybow Stereo](keybow-stereo/readme.md)
 - [Mighty 迷你媒体控制器](mighty迷你媒体控制器/readme.md)
 - [Macro Pad](macro-pad/readme.md)
+- [esp32s2-macropad](esp32s2-macropad/readme.md)

@@ -12,6 +12,8 @@
 - [RV Circuit Studio](rvcircuit-studio/readme.md)
 - [Mu Editor](mu/readme.md)
 - [Visual Studio Code](vscode/readme.md)
+  - 扩展
+    - [MPyFlow](vscode/extension/mpyflow/readme.md)
 - [pycharm](pycharm/readme.md)
 - [Arduino Lab for MicroPython](arduino-lab-for-micropython/readme.md)
 - [eric7 MicroPython](eric7/readme.md)

@@ -2,11 +2,11 @@
 
 一款桌面宏键盘，配备 **12 个机械按键** 和一块 **0.96 英寸 OLED**，它既是状态面板，也是一个小巧的“伴侣”：显示当前激活层、最后按下的按键、12 键映射图（按下时高亮），以及一张在你打字时会眨眼 / 开心、在你离开时会睡觉的脸。
 
-它可在 **ESP32-S2 Mini、LOLIN S3 Mini 和 ESP32-S3 Super Mini** 上运行——通过 `firmware/kb.py` 中的一行代码选择板子。一切都通过 ESP32 自带的 USB HID 实现——电脑上**无需驱动、无需额外软件**，板子上也**无需额外库**（只需 CircuitPython + KMK）。
+它可在 **ESP32-S2 Mini、LOLIN S3 Mini 和 ESP32-S3 Super Mini** 上运行——通过 `firmware/kb.py` 中的一行代码选择开发板。一切都通过 ESP32 自带的 USB HID 实现——电脑上**无需驱动、无需额外软件**，开发板上也**无需额外库**（只需 CircuitPython + KMK）。
 
 ![](layout.png)
 
-| **板子** | ESP32-S2 Mini · LOLIN S3 Mini · ESP32-S3 Super Mini |
+| **开发板** | ESP32-S2 Mini · LOLIN S3 Mini · ESP32-S3 Super Mini |
 |---|---|
 | **按键** | 12 × 开关——**MX** 或 **6×6 轻触**，二选一 |
 | **屏幕** | 0.96" OLED SSD1306 128×64，I2C |
@@ -15,15 +15,15 @@
 | **外壳尺寸** | MX：91 × 98 × 19 mm · 轻触：**75 × 86 × 11 mm** |
 | **连接** | USB-C（数据线） |
 
-### 支持的板子
+### 支持的开发板
 
-| 板子 | 芯片 | CircuitPython（板子 ID） | I2C | BLE | 备注 |
+| 开发板 | 芯片 | CircuitPython（开发板 ID） | I2C | BLE | 备注 |
 |---|---|---|---|---|---|
 | **ESP32-S2 Mini** | ESP32-S2FN4R2 | `lolin_s2_mini` | SDA `IO33`，SCL `IO35` | ✗ | 默认，最成熟 |
 | **LOLIN S3 Mini** | ESP32-S3FH4R2 | `lolin_s3_mini` | SDA `IO35`，SCL `IO36` | ✓ | 27 个 IO，尺寸与 S2 Mini 相同 |
 | **ESP32-S3 Super Mini** | ESP32-S3FH4R2 | `generic_esp32s3_supermini` | SDA `IO33`，SCL `IO34` | ✓ | 23.5 × 18 mm，35 个 GPIO |
 
-选择板子的方式（在 `firmware/kb.py` 中）：
+选择开发板的方式（在 `firmware/kb.py` 中）：
 
 ```python
 BOARD = "s2"            # "s2" | "s3_mini" | "s3_supermini"
@@ -35,9 +35,9 @@ BOARD = "s2"            # "s2" | "s3_mini" | "s3_supermini"
 MACROPAD_BOARD = "s3_mini"
 ```
 
-> **关于 S3 的说明：** 两款 S3 板子都有 **蓝牙 LE**，所以理论上可以做成无线的。那需要 `adafruit_ble` 库（Adafruit bundle）和 KMK 中的 `HIDModes.BLE`——本仓库尚未启用，因为会增加依赖。默认版本仍然是 USB。
+> **关于 S3 的说明：** 两款 S3 开发板都有 **蓝牙 LE**，所以理论上可以做成无线的。那需要 `adafruit_ble` 库（Adafruit bundle）和 KMK 中的 `HIDModes.BLE`——本仓库尚未启用，因为会增加依赖。默认版本仍然是 USB。
 >
-> **关于 S3 Super Mini 的说明：** 这块板子的 CircuitPython 目前仅在 **11.0.0-alpha** 频道提供（尚无稳定版）。如果需要稳定版，请使用 S2 或 S3 Mini。
+> **关于 S3 Super Mini 的说明：** 这块开发板的 CircuitPython 目前仅在 **11.0.0-alpha** 频道提供（尚无稳定版）。如果需要稳定版，请使用 S2 或 S3 Mini。
 
 ---
 
@@ -45,8 +45,8 @@ MACROPAD_BOARD = "s3_mini"
 
 | 文件 | 内容 |
 |---|---|
-| `firmware/kb.py` | 选择板子 + 引脚映射 → 按键和 OLED 的 I2C 引脚 |
-| `firmware/profiles.py` | 三块板子的引脚表（也被图像生成器使用） |
+| `firmware/kb.py` | 选择开发板 + 引脚映射 → 按键和 OLED 的 I2C 引脚 |
+| `firmware/profiles.py` | 三块开发板的引脚表（也被图像生成器使用） |
 | `firmware/code.py` | 键位映射、层、屏幕标签、OLED 初始化 |
 | `firmware/ui.py` | 屏幕内容：顶栏、伴侣脸、按键映射、日志 |
 | `firmware/ssd1306.py` | OLED 驱动（I2C、帧缓冲、文本）——无外部库 |
@@ -55,7 +55,7 @@ MACROPAD_BOARD = "s3_mini"
 | `hardware/wiring_s2.png` | ESP32-S2 Mini 接线图 |
 | `hardware/wiring_s3_mini.png` | LOLIN S3 Mini 接线图 |
 | `hardware/wiring_s3_supermini.png` | ESP32-S3 Super Mini 接线图 |
-| `hardware/wiring.md` | 三块板子的引脚表 + OLED 备注 |
+| `hardware/wiring.md` | 三块开发板的引脚表 + OLED 备注 |
 | `hardware/oled_states.png` | 4 种状态下的屏幕显示 |
 | `hardware/layout.png` | 俯视图 |
 | `hardware/plate_mx_1to1.pdf` | MX 版 **1:1** 比例定位板模板 |
@@ -65,7 +65,7 @@ MACROPAD_BOARD = "s3_mini"
 | `hardware/render_mx.png` | MX 外壳 3D 渲染图 |
 | `hardware/render_tactile.png` | 轻触外壳 3D 渲染图 |
 | `hardware/bom.csv` | 物料清单 |
-| `tools/deploy.ps1` | 一键复制固件 + KMK 到板子 |
+| `tools/deploy.ps1` | 一键复制固件 + KMK 到开发板 |
 | `tools/push_to_github.ps1` | 一键创建 GitHub 仓库 + 推送 |
 | `tools/make_diagrams.py` | 重新生成所有图片 |
 | `tools/render_case.ps1` | 导出 STL（OpenSCAD）+ 渲染外壳为 PNG |
@@ -96,7 +96,7 @@ MACROPAD_BOARD = "s3_mini"
 ### 如果选择轻触：3 个重要事项
 
 1. **不要使用同侧的两个引脚。** 同侧的引脚在内部已连通——如果两个都焊上，按钮会永久短路。使用一个左脚 + 一个右脚（1-3、1-4、2-3 或 2-4）。用万用表检查：**不**按下时导通的组合是错误的。
-2. **不要用母排针。** 轻触外壳内部高度仅约 6 mm。直接将线焊到板子焊盘上（或使用低矮排针）。MX 版有 14 mm 空间，可以使用排针。
+2. **不要用母排针。** 轻触外壳内部高度仅约 6 mm。直接将线焊到开发板焊盘上（或使用低矮排针）。MX 版有 14 mm 空间，可以使用排针。
 3. **使用 6×6×9.5 轻触**（长执行器），让按钮从定位板突出约 2 mm。6×6×5 的会太凹陷。
 
 > 两个外壳都**尚未经过打印测试**。先打印定位板，试装 1 个开关，然后再打印托盘。
@@ -123,7 +123,7 @@ MACROPAD_BOARD = "s3_mini"
 
 | 部分 | 内容 |
 |---|---|
-| 顶栏（白色） | `L0 MEDIA` / `L1 NAV` + 板子上电后的时间 |
+| 顶栏（白色） | `L0 MEDIA` / `L1 NAV` + 开发板上电后的时间 |
 | `LAST` 行 | 最后按下的按键 |
 | 左侧 | 伴侣脸（见下表） |
 | 右侧 | 心情（`SIAP` / `ASYIK` / `TIDUR`）、空闲时间、按键次数 |
@@ -154,7 +154,7 @@ MOOD_WORDS = ('SIAP', 'ASYIK', 'TIDUR')
 
 ## 自定义
 
-一切都在 `firmware/code.py` 中，每次更改保存后立即生效（板子自动重启）。完整键码参考：https://github.com/KMKfw/kmk_firmware/blob/main/docs/en/keycodes.md
+一切都在 `firmware/code.py` 中，每次更改保存后立即生效（开发板自动重启）。完整键码参考：https://github.com/KMKfw/kmk_firmware/blob/main/docs/en/keycodes.md
 
 **更换一个按键**——只需在 `keyboard.keymap` 中改一行：
 
@@ -181,12 +181,12 @@ KC.LCTRL(KC.LSFT(KC.T))
 | 症状 | 原因 / 解决方案 |
 |---|---|
 | 没有 `CIRCUITPY` 驱动器 | 仅充电线，或 TinyUF2 太旧 → 见第 1 步 |
-| 板子不断重启，REPL 显示错误 | `code.py` 中有拼写错误；在 REPL 中阅读错误消息 |
+| 开发板不断重启，REPL 显示错误 | `code.py` 中有拼写错误；在 REPL 中阅读错误消息 |
 | 所有按键无响应 | `kmk` 不在 `CIRCUITPY` 根目录，或 `code.py` 未复制 |
-| **更换板子后**所有按键无响应 | `kb.py` 中的 `BOARD` 仍是 `"s2"` 而板子是 S3（或反之）。REPL 会提示引脚不存在 |
+| **更换开发板后**所有按键无响应 | `kb.py` 中的 `BOARD` 仍是 `"s2"` 而开发板是 S3（或反之）。REPL 会提示引脚不存在 |
 | 一个按键无法读取 | 线断 / 引脚错误。用 `bringup.py` 检查 |
 | 按键能读但名称错误 | 在 `firmware/profiles.py` 的 `keys` 中交换顺序 |
-| K12 无响应，其余正常（S2 Mini） | 旧版丝印：在 `profiles.py` 中将 `'IO12'` → `'IO13'`（板子 `s2`） |
+| K12 无响应，其余正常（S2 Mini） | 旧版丝印：在 `profiles.py` 中将 `'IO12'` → `'IO13'`（开发板 `s2`） |
 | S3 Mini 屏幕黑 | S3 Mini 的 I2C 在 `IO35`/`IO36`，不是 S2 的 `IO33`/`IO35` |
 | 所有按键反转（始终“按下”） | 开关引脚连接到 3V3 而非 GND。移到 GND |
 | **屏幕黑，按键仍工作** | `code.py` 打印 `OLED tidak terdeteksi` → 检查 SDA/SCL 是否接反、VCC 是否获得 3V3、地址是否为 0x3C |

@@ -72,6 +72,8 @@ Raspberry Pi Pico with MicroPython: A Beginner’s Guide to Programming, Sensors
 (Mastering Raspberry Pi Pico W for IoT Projects: Practical Guide to Wireless Embedded Systems and Smart Applications with MicroPython)](rp2/mastering-raspberry-pi-pico-w-for-iot-projects/readme.md)
 - [Raspberry Pi Pico 2和Pico 2 W项目手册：使用构建30多个智能物联网项目、无线自动化系统和现实世界的嵌入式设备。.. ...（嵌入式智能系列第四册）  
 Raspberry Pi Pico 2 & Pico 2 W Projects Handbook: Build 30+ Smart IoT Projects, Wireless Automation Systems, and Real-World Embedded Devices Using ... ... (The Embedded Intelligence Series Book 4)](rp2/raspberry-pi-pico-2-and-pico-2-w-projects-handbook/readme.md)
+- [基于树莓派的 MicroPython 与物联网项目：用 Python 构建智能设备  
+MICROPYTHON & IOT PROJECTS WITH RASPBERRY PI: BUILD SMART DEVICES WITH PYTHON](rp2/micropython-iot-projects-with-raspberry-pi/readme.md)
 
 ---
 

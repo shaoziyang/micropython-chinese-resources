@@ -42,6 +42,8 @@ ESP32 Programming with Arduino IDE and MicroPython: Build ESP32-S3 IoT Projects,
 Electronics & MicroPython© with ESP32©: 80 complete projects](esp32/electronics-micropython-with-esp32/readme.md)
 - [基于 Claude Code 的 ESP32 与 Raspberry Pi Pico W MicroPython：AI 辅助嵌入式编程、电子学、传感器、执行器与物联网项目实战指南  
 MicroPython for ESP32 and Raspberry Pi Pico W with Claude Code: Hands-On Guide to AI-Assisted Embedded Programming, Electronics, Sensors, Actuators, and IoT Projects](esp32/micropython-for-esp32-and-raspberry-pi-pico-w-with-claude-code/readme.md)
+- [精通 MicroPython 与 CircuitPython 及 ESP32（编程天才系列）  
+Mastering MicroPython and CircuitPython with Esp32 (The Programming Genius)](esp32/mastering-micropython-and-circuitpython-with-esp32/readme.md)
 
 ---
 

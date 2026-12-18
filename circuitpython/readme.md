@@ -12,6 +12,7 @@
 - [在 CircuitPython 中使用传感器](在circuitpython中使用传感器/readme.md)
 - [BasicPython](basicpython/readme.md)
 - [CircuitPython MCP Server](circuitpython-mcp-server/readme.md)
+- [CircuitPython 开发者的瑞士军刀 CP Desktop Lab](cp-desktop-lab/readme.md)
 ---
 - [键盘 DIY](键盘diy/readme.md)
 - [在线工具](在线工具/readme.md)
